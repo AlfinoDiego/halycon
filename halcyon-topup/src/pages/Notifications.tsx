@@ -1,3 +1,0 @@
-import { Bell, Check } from 'lucide-react'
-import { useStore } from '../store/useStore'
-export default function Notifications(){const list=useStore(s=>s.notifications),mark=useStore(s=>s.markRead);return <div className="content-page"><div className="page-intro compact-intro"><span className="eyebrow">IN THE LOOP / 04</span><h1>Your<br/><em>inbox.</em></h1><p>Updates and notes from HALCYON.</p></div><div className="orders-list">{list.map(n=><button className={`notification-row ${n.read?'read':''}`} key={n.id} onClick={()=>mark(n.id)}><span className="order-icon"><Bell/></span><span className="order-info"><b>{n.title}</b><small>{n.body}</small></span>{!n.read&&<span className="unread-dot"/>}{n.read&&<Check size={16}/>}</button>)}</div></div>}

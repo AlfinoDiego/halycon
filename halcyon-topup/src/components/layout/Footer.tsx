@@ -1,2 +1,0 @@
-import { Link } from 'react-router-dom'
-export default function Footer(){return <footer className="footer"><div className="footer-top"><div><div className="brand footer-brand">HALCYON<span>.</span></div><p>A considered destination for your gaming essentials.</p></div><div className="footer-links"><Link to="/catalog">Discover</Link><Link to="/support">Help center</Link><Link to="/legal">Terms & privacy</Link></div></div><div className="footer-bottom"><span>© 2026 HALCYON Studio</span><span>Independent preview · Demo transactions only</span></div></footer>}

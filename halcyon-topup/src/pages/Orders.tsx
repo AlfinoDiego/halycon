@@ -1,5 +1,0 @@
-import { ArrowUpRight, ReceiptText } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { useStore } from '../store/useStore'
-import { dateLabel, money } from '../lib/format'
-export default function Orders(){const orders=useStore(s=>s.orders);return <div className="content-page"><div className="page-intro compact-intro"><span className="eyebrow">YOUR ACTIVITY / 01</span><h1>Order<br/><em>history.</em></h1><p>Your recent checkouts, all in one place.</p></div>{orders.length?<div className="orders-list">{orders.map(o=><Link className="order-row" to={`/orders/${o.id}`} key={o.id}><div className="order-icon"><ReceiptText/></div><div className="order-info"><b>{o.game} · {o.packageName}</b><small>{o.id} · {dateLabel(o.createdAt)}</small></div><div className="order-right"><b>{money(o.price)}</b><small className="status">{o.status}</small></div><ArrowUpRight size={16}/></Link>)}</div>:<div className="empty-state"><div className="empty-icon"><ReceiptText/></div><h3>Nothing on the record.</h3><p>Your orders will find a home here after checkout.</p><Link className="button button-dark" to="/catalog">Explore games</Link></div>}</div>}
