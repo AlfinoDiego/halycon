@@ -1,0 +1,17 @@
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { games } from '../data/games'
+import GameCard from '../components/GameCard'
+import { promos } from '../data/promos'
+import { useStore } from '../store/useStore'
+export default function Home(){
+ const user=useStore(s=>s.user)
+ return <div className="home-page">
+  <section className="hero"><div className="hero-copy"><span className="eyebrow"><span className="live-dot"/> THE PLAYERS' EDITION / 001</span><h1>Good games.<br/><em>Better moments.</em></h1><p>Your next top-up, without the noise. Explore a considered collection of game credits, memberships and digital essentials.</p><div className="hero-actions"><Link to="/catalog" className="button button-dark">Explore the collection <ArrowUpRight size={16}/></Link><Link to="/promotions" className="text-link">See this week's edit <ArrowDownRight size={15}/></Link></div><div className="hero-foot"><span>01 — 06 / CURATED TITLES</span><span>SCROLL TO DISCOVER ↓</span></div></div><div className="hero-visual"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&q=90" alt="Gaming setup with ambient light"/><div className="visual-glass"><span className="eyebrow">THE HALCYON STANDARD</span><strong>Less friction.<br/>More play.</strong><span className="muted small">A better way to get back in the game.</span></div><span className="visual-index">H / 01</span></div></section>
+  <section className="ticker"><span>PLAY MORE, WAIT LESS</span><i>✳</i><span>MADE FOR THE NEXT SESSION</span><i>✳</i><span>PLAY MORE, WAIT LESS</span></section>
+  <section className="section-block"><div className="section-heading"><div><span className="eyebrow">THE SHORTLIST / 01</span><h2>Worth a closer look.</h2><p className="muted">A few player favorites to get you started.</p></div><Link to="/catalog" className="text-link">All games <ArrowUpRight size={15}/></Link></div><div className="game-grid">{games.slice(0,4).map(g=><GameCard key={g.id} game={g}/>)}</div></section>
+  <section className="feature-band"><div className="feature-number">02 / THE HALCYON WAY</div><div><span className="eyebrow">A MORE CONSIDERED TOP-UP</span><h2>Back to the part<br/>you came for.</h2><p>Find your game, choose your credit, and keep the good momentum going. No clutter. No guesswork.</p><Link to="/catalog" className="button button-light">Find your game <ArrowUpRight size={16}/></Link></div><div className="feature-orbit"><div className="orbit-ring"/><div className="orbit-core"><Sparkles size={27}/><span>H.</span></div><span className="orbit-label">PLAY / REPEAT</span></div></section>
+  <section className="section-block promo-preview"><div className="section-heading"><div><span className="eyebrow">THE CURRENT EDIT / 03</span><h2>A little something extra.</h2></div><Link to="/promotions" className="text-link">View all offers <ArrowUpRight size={15}/></Link></div><div className="promo-grid">{promos.slice(0,2).map((p,i)=><Link to={`/promotions/${p.id}`} className={`promo-tile ${p.tone}`} key={p.id}><span className="eyebrow">{p.eyebrow}</span><h3>{p.title}</h3><p>{p.description}</p><span className="promo-code">{p.code}</span><ArrowUpRight className="promo-arrow"/></Link>)}</div></section>
+  <section className="closing-cta"><span className="eyebrow">YOUR NEXT SESSION IS CALLING</span><h2>Ready when<br/><em>you are{user?'':' .'}</em></h2><Link to="/catalog" className="button button-dark">Browse games <ArrowRight size={16}/></Link></section>
+ </div>
+}
